@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎂 Birthday Cicachu Adventure!</title>
+  <meta name="description" content="Game platformer ulang tahun ala Super Mario — lari, lompat, dan rayakan!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══ START SCREEN ═══ -->
+  <div id="screen-start" class="screen active">
+    <canvas id="menu-bg-canvas"></canvas>
+    <div class="confetti-layer" id="start-confetti"></div>
+
+    <div class="start-wrap">
+      <div class="title-area">
+        <div class="cake-icon floating">🎂</div>
+        <h1 class="game-title">BIRTHDAY</h1>
+        <h1 class="game-title accent">CICACHU!</h1>
+        <p class="tagline">Petualangan ulang tahun yang seru!</p>
+      </div>
+
+      <!-- Character selector -->
+      <div class="panel-box" id="char-panel" style="display: none;">
+        <div class="panel-label">🧒 Pilih Karakter</div>
+        <div class="char-grid" id="char-grid">
+          <button class="char-card selected" data-char="cica" id="c-cica">
+            <div class="char-preview" id="prev-cica"></div>
+            <span>Cica</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Music toggle -->
+      <div class="music-row">
+        <button id="btn-music" class="music-btn on">🎵 Musik: ON</button>
+      </div>
+
+      <!-- Controls hint -->
+      <div class="controls-hint">
+        ⬅️ ➡️ bergerak &nbsp;|&nbsp; ⬆️ / SPACE lompat &nbsp;|&nbsp; P pause
+      </div>
+
+      <button id="btn-start" class="btn-main">▶ MULAI PETUALANGAN</button>
+    </div>
+  </div>
+
+  <!-- ═══ GAME SCREEN ═══ -->
+  <div id="screen-game" class="screen hidden">
+    <div class="hud" id="hud">
+      <div class="hud-block">
+        <div class="hud-lbl">SKOR</div>
+        <div class="hud-val" id="h-score">000000</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-lbl">NYAWA</div>
+        <div class="hud-val" id="h-lives">❤❤❤</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-lbl">KOIN 🪙</div>
+        <div class="hud-val" id="h-coins">0</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-lbl">WAKTU</div>
+        <div class="hud-val" id="h-time">300</div>
+      </div>
+      <button id="btn-mute" class="hud-btn" title="Mute">🔊</button>
+      <button id="btn-pause" class="hud-btn" title="Pause">⏸</button>
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <div class="mobile-pad">
+      <div class="pad-left">
+        <button class="pad-btn" id="pad-left">◀</button>
+        <button class="pad-btn" id="pad-right">▶</button>
+      </div>
+      <button class="pad-btn jump-btn" id="pad-jump">🦘</button>
+    </div>
+  </div>
+
+  <!-- ═══ PAUSE SCREEN ═══ -->
+  <div id="screen-pause" class="screen overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">⏸️</div>
+      <h2 class="modal-title">PAUSE</h2>
+      <button id="btn-resume" class="btn-main">▶ LANJUT</button>
+      <button id="btn-restart-p" class="btn-sec">🔄 RESTART</button>
+      <button id="btn-menu-p" class="btn-sec red">🏠 MENU</button>
+    </div>
+  </div>
+
+  <!-- ═══ GAME OVER SCREEN ═══ -->
+  <div id="screen-gameover" class="screen overlay hidden">
+    <div class="modal">
+      <div class="modal-icon">💔</div>
+      <h2 class="modal-title">GAME OVER</h2>
+      <p class="modal-sub">Ayo coba lagi!</p>
+      <div class="score-row"><span>Skor:</span> <span id="go-score" class="score-big">0</span></div>
+      <div class="score-row"><span>Best:</span> <span id="go-best" class="score-big gold">0</span></div>
+      <button id="btn-restart-go" class="btn-main">🔄 MAIN LAGI</button>
+      <button id="btn-menu-go" class="btn-sec">🏠 MENU</button>
+    </div>
+  </div>
+
+  <!-- ═══ WIN / BIRTHDAY SCREEN ═══ -->
+  <div id="screen-win" class="screen overlay hidden">
+    <div class="win-confetti-layer" id="win-confetti"></div>
+    <div class="win-fireworks" id="win-fireworks"></div>
+    <div class="modal win-modal">
+      <div class="win-emoji-row" id="win-emojis">🎉🎂🎊</div>
+      <h2 class="win-title" id="win-title">SELAMAT</h2>
+      <h2 class="win-title accent" id="win-title2">ULANG TAHUN</h2>
+      <h2 class="win-title accent" id="win-title2">CICA!</h2>
+      <p class="win-msg" id="win-msg">Kamu berhasil menyelesaikan petualangan!</p>
+      <div class="win-stars" id="win-stars">⭐⭐⭐</div>
+      <div class="score-row big"><span>Skor Final:</span> <span id="win-score" class="score-big gold">0</span></div>
+      <div class="win-btn-row">
+        <button id="btn-play-again" class="btn-main">🔄 MAIN LAGI</button>
+        <button id="btn-menu-win"   class="btn-sec">🏠 MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="assets.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
